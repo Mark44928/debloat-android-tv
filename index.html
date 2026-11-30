@@ -20,12 +20,12 @@
 <script defer src="assets/family.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#08130d;--p:#0e1c14;--b:#2b4936;--t:#e7f4eb;--m:#9fbea9;--a:#7bd88f;--a2:#ffd166;--red:#e06c75}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(90% 60% at 12% 0,#153d27,var(--bg) 60%);color:var(--t);font:16px/1.55 ui-monospace,"Cascadia Code","JetBrains Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 ui-monospace,"Cascadia Code","JetBrains Mono",monospace}
 a{color:var(--a2);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
 .wrap{max-width:1120px;margin:auto;padding:0 20px}
 .back{display:inline-block;margin-top:26px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}
 
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;padding:clamp(2rem,5vw,3.5rem) 0 2rem}
+.hero{display:grid;grid-template-columns:1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;padding:clamp(2rem,5vw,3.5rem) 0 2rem}
 .k{color:var(--a);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
 h1{font-size:clamp(2.6rem,8vw,4.4rem);line-height:.92;letter-spacing:-.04em;margin:0;font-weight:700}
 .lede{font-size:1.1rem;color:var(--m);max-width:48ch;margin:1rem 0 1.6rem}
@@ -48,20 +48,7 @@ pre{background:#0a1710;border:1px solid var(--b);border-left:3px solid var(--a);
 .grid li{background:var(--p);padding:14px 16px;color:var(--m);list-style:none;font-size:.9rem}
 .grid b{display:block;color:var(--a2);margin-bottom:2px}
 footer{margin:2.5rem 0 3rem;border-top:1px solid var(--b);padding-top:14px;color:var(--m);font-size:.78rem}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.report{order:-1}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
-  :focus-visible{outline:2px solid var(--a,#7BD88F);outline-offset:2px}
-</style>
-<main class="wrap">
-<a class="back" href="https://mark44928.github.io/Mark44928/">← Family hub</a>
-
-<header class="hero">
-  <div>
-    <p class="k">Android TV · read-only audits</p>
-    <h1>debloat-android-tv</h1>
-    <p class="lede">A curated Android TV cleanup list with read-only audits, generated per-device scripts and matching restore tools. Nothing runs until you've read it.</p>
-    <div class="buttons"><a class="btn primary" href="https://github.com/Mark44928/debloat-android-tv">Source &amp; guide</a><a class="btn" href="https://github.com/Mark44928/debloat-android-tv#audit-before-you-debloat">Audit first</a></div>
+@media(max-width:820px){.hero{grid-template-columns:1fr; guide</a><a class="btn" href="https://github.com/Mark44928/debloat-android-tv#audit-before-you-debloat">Audit first</a></div>
   </div>
   <div class="report" aria-hidden="true">
     <h3>◆ audit report</h3>
