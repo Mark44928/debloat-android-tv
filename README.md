@@ -1,7 +1,5 @@
 <h1 align="center">Anti-Bloatware List for Android TV Boxes &amp; Sticks</h1>
 
-<p align="center"><img src="assets/logo.svg?v=2" width="760" alt="debloat-android-tv logo"></p>
-
 <p align="center">
   <a href="https://github.com/Mark44928/debloat-android-tv/stargazers"><img src="https://img.shields.io/github/stars/Mark44928/debloat-android-tv?style=social" alt="Stars"></a>
   <a href="https://github.com/Mark44928/debloat-android-tv/network/members"><img src="https://img.shields.io/github/forks/Mark44928/debloat-android-tv?style=social" alt="Forks"></a>
