@@ -30,6 +30,14 @@
 
 ---
 
+<!-- screenshots -->
+
+## Screenshots
+
+![debloat-android-tv site (live)](docs/screenshot-web.png)
+
+![debloat.sh --dry-run](docs/screenshot-term.png)
+
 ## Why Debloat?
 
 Android TV devices ship with dozens of pre-installed apps you'll never use. Removing them delivers real benefits:
