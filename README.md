@@ -34,8 +34,6 @@
 
 ## Screenshots
 
-![debloat-android-tv site (live)](docs/screenshot-web.png)
-
 ![debloat.sh --dry-run](docs/screenshot-term.png)
 
 ## Why Debloat?
