@@ -10,7 +10,7 @@
   <a href="https://github.com/Mark44928/debloat-android-tv/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Mark44928/debloat-android-tv?color=blue" alt="License"/></a>
   <img src="https://img.shields.io/badge/requires-root-red" alt="Root Required"/>
   <img src="https://img.shields.io/badge/Android-9%20%7C%2010%2B-green" alt="Android Version"/>
-  <img src="https://img.shields.io/badge/list%20version-v2.0.0-blue" alt="List Version"/>
+  <img src="https://img.shields.io/badge/list%20version-v2.1.0-blue" alt="List Version"/>
   <img src="https://img.shields.io/badge/scripts-debloat%20%C2%B7%20safe%20%C2%B7%20restore-informational" alt="Bundled scripts"/>
 </p>
 
@@ -26,7 +26,7 @@
 
 <p align="center"><img src="docs/screenshot-profile.png" width="720" alt="Profile dry run"></p>
 
-> **Read this first:** `pm uninstall --user 0 <package>` removes the app for the current user only. It is usually reversible with `cmd package install-existing <package>`, but it can still break features you rely on. Back up your device, remove one package at a time when testing, and never touch the [DO NOT TOUCH](#do-not-touch) list.
+> **Read this first:** `pm uninstall --user 0 <package>` removes the app for the current user only. It is usually reversible with `cmd package install-existing <package>`, but it can still break features you rely on. Back up your device, remove one package at a time when testing, and never touch the [DO NOT TOUCH](#do-not-touch) list. Availability also varies by manufacturer firmware — every command block here existence-checks first, so packages your device does not have are skipped harmlessly.
 
 ---
 
@@ -113,6 +113,7 @@ Android TV devices ship with dozens of pre-installed apps you'll never use. Remo
 - **Use `--user 0`:** `pm uninstall --user 0 <package>` is per-user and usually reversible.
 - **Restore it:** `cmd package install-existing <package>`
 - **Never use `pm uninstall` without `--user 0`** unless you have a full system backup and know exactly what you are doing.
+- **Root is assumed:** the bundled scripts call `pm uninstall --user 0`, which needs a root shell on stock firmware. On unrooted devices this usually only works for apps you installed yourself.
 
 ### Device report (no root)
 
@@ -170,6 +171,14 @@ These apps are safe to remove on **any** Android TV device, regardless of your r
 | **Partner Setup** | `com.google.android.partnersetup` | OEM attribution pings; safe to remove. |
 | **One-Time Initializer** | `com.google.android.onetimeinitializer` | Runs once at setup; no ongoing function. |
 | **Calendar Sync Adapter** | `com.google.android.syncadapters.calendar` | No calendar app on TV; safe to remove. |
+| **Google TV Recommendations** | `com.google.android.tvrecommendations` | **Safe** — recommendation rows/cards only; no launcher, input or casting role. |
+| **Google Feedback** | `com.google.android.feedback` | Crash and feedback submission — telemetry only. |
+| **YouTube Music (TV)** | `com.google.android.youtube.tvmusic` | Redundant if you stream music elsewhere; reinstallable from Play Store. |
+| **Prime Video** | `com.amazon.amazonvideo.livingroom` | Amazon's preinstalled streaming app; reinstallable from Play Store. |
+| **Graymatrix DID** | `com.graymatrix.did` | Preinstalled analytics component; no user-visible function on TV. |
+| **Auto-Install Config** | `android.autoinstalls.config.google.gtvpai` | Stops firmware auto-installing Google apps; config-only payload. |
+
+> **Risk labels:** **Safe** = remove freely (`pm uninstall --user 0`, reversible with `cmd package install-existing`). **Caution** = remove one at a time and test what breaks (see [Use Caution](#use-caution)). **DO NOT TOUCH** = breaks the system (see below).
 
 > **Package names differ by device family.** The Privacy Sandbox packages above ship under both `com.android.*` (onn., TCL Google TV) and `com.google.*` (Chromecast with Google TV, Google TV Streamer) names — the command blocks below remove **both** variants, and missing ones fail harmlessly.
 
@@ -182,6 +191,7 @@ These are *mostly* useless but have known side effects. Remove them one at a tim
 | App Name | Package Name | What breaks / costs you |
 |:---|:---|:---|
 | Android TV Remote Service | `com.google.android.tv.remote.service` | Breaks the Google TV **phone remote** and Google Home casting control; on some devices it also carries the remote's microphone, and community tools (tv-detox) report it can hijack the default input method. Keep it if you ever cast or use the phone app. |
+| Gboard (TV keyboard) | `com.google.android.inputmethod.latin` | **[Caution — verify before testing]** Well-known Google keyboard package, but on TVs it may be the *only* on-screen keyboard: removing it can leave search/login fields untypeable on screenless remotes. Deliberately **not** in either debloat script (see the note below) — test only if you have a proven alternative keyboard or a physical keyboard. |
 
 ---
 
@@ -207,6 +217,21 @@ Deleting these will **break your system** or cause a bootloop:
 | `com.google.android.gms` | Google Play Services -- required by almost everything |
 | `com.android.vending` | Google Play Store |
 | `com.google.android.packageinstaller` | System app installer |
+| `com.android.tv.settings` | TV Settings — removing it takes settings (incl. Developer options and ADB debugging) with it, making recovery hard |
+| `com.google.android.webview` | WebView renderer — apps that display web content stop rendering without it |
+| `com.google.android.apps.mediashell` | Media handoff shell for Assistant and casting — removal breaks media intents |
+| `com.google.android.tungsten.setupwraith` | Setup/provisioning component — removal causes setup and reset side effects |
+
+> **Skipped candidates (checked, deliberately not added):**
+> `com.google.android.tvlauncher` / `com.google.android.apps.tv.launcherx`
+> (the home launcher — removing it can strand the device on a blank home
+> screen), `com.google.android.apps.tachyon` / `duo` / `com.google.android.apps.meet`
+> (video-call apps vary wildly by firmware and may be the only way to update
+> calling), `com.android.chrome` / `com.google.android.apps.chrome` (browser;
+> harmless on some boxes, the only web view on others), and every
+> `com.android.providers.*` package (content providers other apps depend on).
+> If you test one of these on your own device, a PR with model + Android
+> version + result is welcome — see [Contributing](#contributing).
 
 ---
 
@@ -269,6 +294,13 @@ pkgs=(
   com.google.android.partnersetup
   com.google.android.onetimeinitializer
   com.google.android.syncadapters.calendar
+  # Verified-safe additions (2026 community-tested lists)
+  com.google.android.tvrecommendations
+  com.google.android.feedback
+  com.google.android.youtube.tvmusic
+  com.amazon.amazonvideo.livingroom
+  com.graymatrix.did
+  android.autoinstalls.config.google.gtvpai
   # Privacy Sandbox — both naming variants (device-dependent)
   com.android.ondevicepersonalization.services
   com.google.android.ondevicepersonalization.services
@@ -278,7 +310,11 @@ pkgs=(
   com.google.android.adservices.api
 )
 for p in "${pkgs[@]}"; do
-  pm list packages | grep -qx "package:$p" && pm uninstall --user 0 "$p" || echo "skip (not installed): $p"
+  if pm list packages | grep -Fqx "package:$p"; then
+    pm uninstall --user 0 "$p" || echo "FAILED (removal failed): $p"
+  else
+    echo "skip (not installed): $p"
+  fi
 done
 ```
 
@@ -311,6 +347,13 @@ pkgs=(
   com.google.android.partnersetup
   com.google.android.onetimeinitializer
   com.google.android.syncadapters.calendar
+  # Verified-safe additions (2026 community-tested lists)
+  com.google.android.tvrecommendations
+  com.google.android.feedback
+  com.google.android.youtube.tvmusic
+  com.amazon.amazonvideo.livingroom
+  com.graymatrix.did
+  android.autoinstalls.config.google.gtvpai
   # Privacy Sandbox — both naming variants (device-dependent)
   com.android.ondevicepersonalization.services
   com.google.android.ondevicepersonalization.services
@@ -320,7 +363,11 @@ pkgs=(
   com.google.android.adservices.api
 )
 for p in "${pkgs[@]}"; do
-  pm list packages | grep -qx "package:$p" && pm uninstall --user 0 "$p" || echo "skip (not installed): $p"
+  if pm list packages | grep -Fqx "package:$p"; then
+    pm uninstall --user 0 "$p" || echo "FAILED (removal failed): $p"
+  else
+    echo "skip (not installed): $p"
+  fi
 done
 ```
 
@@ -337,6 +384,8 @@ If you accidentally removed something important, restore it with:
 ```bash
 cmd package install-existing <package.name>
 ```
+
+> **Disabled, not removed?** If you used `pm disable` or `pm disable-user` instead of uninstalling, the undo is simply `pm enable <package>` (or `pm enable-user --user 0 <package>`) — nothing was uninstalled, so no reinstall is needed.
 
 Preview the full restore first without changing anything:
 
@@ -381,6 +430,12 @@ for p in \
   com.google.android.partnersetup \
   com.google.android.onetimeinitializer \
   com.google.android.syncadapters.calendar \
+  com.google.android.tvrecommendations \
+  com.google.android.feedback \
+  com.google.android.youtube.tvmusic \
+  com.amazon.amazonvideo.livingroom \
+  com.graymatrix.did \
+  android.autoinstalls.config.google.gtvpai \
   com.android.ondevicepersonalization.services \
   com.google.android.ondevicepersonalization.services \
   com.android.federatedcompute.services \
@@ -421,6 +476,10 @@ These packages are pre-installed by specific manufacturers and are generally saf
 | **Xiaomi / Mi** *(cont.)* | `com.mitv.tvhome.mitvplus` | Mi TV+ ad-funded channels |
 | **Xiaomi / Mi** *(cont.)* | `com.mitv.tvhome.oemtab` | Xiaomi ad row on home |
 | **Xiaomi / Mi** *(cont.)* | `com.miui.tv.analytics` | Mi analytics telemetry |
+| **Xiaomi / Mi** *(cont.)* | `com.xiaomi.statistic` | Mi telemetry uploader |
+| **Xiaomi / Mi** *(cont.)* | `com.xm.webcontent` | Xiaomi web-content service |
+| **Xiaomi / Mi** *(cont.)* | `android.autoinstalls.config.xiaomi.amelie` | Auto-install config (Mi Box / Mi TV) |
+| **TCL** | `com.tcl.browser` | TCL bundled web browser |
 | **TCL** | `com.tcl.channelplus` | TCL Live FAST channels |
 | **TCL** *(cont.)* | `com.tcl.dashboard` | TCL Home panel &amp; promos |
 | **TCL** *(cont.)* | `com.tcl.esticker` | Store demo stickers |
@@ -456,11 +515,13 @@ These packages are pre-installed by specific manufacturers and are generally saf
 | **Sony** *(cont.)* | `com.qterics.da.product` | Device analytics |
 | **Philips / TP Vision** | `com.mediatek.opapp` | Euro satellite operator apps |
 | **Philips / TP Vision** *(cont.)* | `com.mstar.android.tv.disclaimercustomization` | Disclaimer popup |
+| **Philips / TP Vision** *(cont.)* | `android.autoinstalls.config.tpv.device` | Auto-install config for TP Vision firmware |
 | **NVIDIA SHIELD** | `com.nvidia.diagtools` | Log collector (re-enable if support asks) |
 | **NVIDIA SHIELD** *(cont.)* | `com.nvidia.feedback` | Crash reports &amp; feedback form |
 | **NVIDIA SHIELD** *(cont.)* | `com.nvidia.nvgamecast` | GameStream receiver (Moonlight/Sunshine don't need it) |
 | **NVIDIA SHIELD** *(cont.)* | `com.nvidia.stats` | Anonymous usage statistics |
 | **NVIDIA SHIELD** *(cont.)* | `com.nvidia.tegrazone3` | "NVIDIA Games" app row (GeForce NOW is separate) |
+| **NVIDIA SHIELD** *(cont.)* | `android.autoinstalls.config.nvidia` | Auto-install config for SHIELD |
 | **Freeview / UK TV** | `uk.co.freeview.*`, `org.droidtv.*` | Prefix families, not single packages -- see the snippet below |
 
 ### Removing prefix families
@@ -476,6 +537,30 @@ done
 ---
 
 ## Changelog
+
+### v2.1.0
+- **New verified Safe-tier packages** (2026 community-tested device lists):
+  Google TV Recommendations, Google Feedback, YouTube Music for TV, Amazon
+  Prime Video, Graymatrix DID analytics, and the Google TV auto-install
+  config (`android.autoinstalls.config.google.gtvpai`) — all added to both
+  debloat scripts, both README command blocks, and `restore.sh`
+- Vendor tables extended from the same tested lists: TCL browser; Xiaomi
+  statistics, web content, and amelie auto-install config; TP Vision and
+  NVIDIA SHIELD auto-install configs
+- **DO NOT TOUCH** expanded with four keep-forever system components:
+  TV Settings, WebView, Mediashell, and setupwraith, alongside the new
+  skipped-candidates note
+- `audit.sh`, `profile.sh` and `report.sh` now also pick up `android.*`
+  targets from the scripts, so audits stay complete
+- Docs: `pm enable` undo for disabled (not removed) packages; root and
+  vendor-variance warnings; clearer `--dry-run` summaries
+- Deep-audit fixes: `check_scripts.py` / `check_readme.py` now enforce
+  `android.*` lockstep too (README-table↔script coverage, a DO NOT TOUCH
+  leak guard, and a wildcard guard that actually fires); the README command
+  blocks use fixed-string matching and report uninstall failures instead of
+  calling them "skip (not installed)"; `restore.sh --dry-run` prints the same
+  banner as the debloat scripts; `list.py` skips wildcard prefix families
+  and picks up `android.*`; `make check` syntax-checks every bundled script
 
 ### v2.0.0
 - **Correctness audit against current community lists** — the three Privacy

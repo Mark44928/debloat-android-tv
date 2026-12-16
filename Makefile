@@ -13,10 +13,14 @@ export TMPDIR
 
 .PHONY: check clean
 
+# Every bundled script must stay parseable, not just the three mutators.
+SCRIPTS = debloat.sh debloat-safe.sh restore.sh audit.sh report.sh profile.sh \
+          backup-packages.sh compare-packages.sh device-info.sh
+
 check:
 	$(PYTHON) tests/check_readme.py
 	$(PYTHON) tests/check_scripts.py
-	bash -n debloat.sh debloat-safe.sh restore.sh
+	bash -n $(SCRIPTS)
 	bash tests/check_debloat_dryrun.sh
 	bash tests/check_audit.sh
 

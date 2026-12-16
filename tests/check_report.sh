@@ -25,7 +25,7 @@ export -f pm
 
 bash "$ROOT/report.sh" --output "$tmp/report.html" >/dev/null
 audit_json=$(bash "$ROOT/audit.sh" --json)
-printf '%s\n' "$audit_json" | grep -Fq '"total":23'
+printf '%s\n' "$audit_json" | grep -Fq '"total":29'
 if printf '%s\n' "$audit_json" | grep -Eq '"package":"(else|fi)"'; then
   echo "audit picked up shell keywords" >&2
   exit 1

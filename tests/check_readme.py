@@ -40,12 +40,17 @@ def main() -> int:
             failures.append(f"ToC anchor #{m.group(1)} has no heading")
 
     # 3. Table rows must not contain wildcard package names.
+    # The one intentional exception is the documented prefix-family row
+    # (uk.co.freeview.*, org.droidtv.*) that points at the expansion snippet.
     for i, ln in enumerate(lines, 1):
         if not ln.startswith("|"):
             continue
-        for m in re.finditer(r"`([a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+)`", ln):
-            if "*" in m.group(1):
-                failures.append(f"line {i}: wildcard package name {m.group(1)} (pm uninstall needs exact names)")
+        if "prefix famil" in ln.lower():
+            continue  # documented prefix-family row, not exact package names
+        for m in re.finditer(r"`([^`]*\*[^`]*)`", ln):
+            tok = m.group(1)
+            if re.fullmatch(r"[a-z][a-z0-9_]*(?:\.[a-z0-9_*]+)+", tok):
+                failures.append(f"line {i}: wildcard package name {tok} (pm uninstall needs exact names)")
 
     # 4. Backticked tokens that look like packages must be well-formed.
     for i, ln in enumerate(lines, 1):
@@ -53,7 +58,7 @@ def main() -> int:
             continue  # wildcard lines are checked by rule 3 prose exception
         for m in re.finditer(r"`([a-z][a-z0-9_.*]+)`", ln):
             tok = m.group(1)
-            if tok.startswith("com.") and not re.fullmatch(r"[a-z][a-z0-9_]*(\.[a-z0-9_]+)+", tok):
+            if tok.startswith(("com.", "android.")) and not re.fullmatch(r"[a-z][a-z0-9_]*(\.[a-z0-9_]+)+", tok):
                 failures.append(f"line {i}: malformed package name {tok}")
 
     if failures:

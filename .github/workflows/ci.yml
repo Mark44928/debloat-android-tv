@@ -22,9 +22,16 @@ jobs:
           bash -n audit.sh
           bash -n report.sh
           bash -n profile.sh
+          bash -n backup-packages.sh
+          bash -n compare-packages.sh
+          bash -n device-info.sh
           bash -n tests/check_report.sh
+          bash -n tests/check_audit.sh
+          bash -n tests/check_debloat_dryrun.sh
           python3 tests/check_scripts.py
       - name: Report smoke test (fixture pm stub)
         run: bash tests/check_report.sh
+      - name: Audit classification smoke test (fixture pm stub)
+        run: bash tests/check_audit.sh
       - name: Debloat dry-run smoke test (fixture pm stub)
         run: bash tests/check_debloat_dryrun.sh

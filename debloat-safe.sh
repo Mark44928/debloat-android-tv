@@ -4,8 +4,6 @@
 set -u
 
 # One optional flag: --dry-run prints the plan without removing anything.
-set -u
-
 DRY=0
 case "${1:-}" in
   "") ;;
@@ -22,6 +20,12 @@ case "${1:-}" in
     ;;
 esac
 
+command -v pm >/dev/null 2>&1 || { echo "pm is required (run on an Android device)" >&2; exit 1; }
+
+if [ "$DRY" = "1" ]; then
+  echo "== dry run: printing the plan, removing nothing =="
+fi
+
 PKGS=(
   com.google.android.videos
   com.google.android.music
@@ -36,6 +40,13 @@ PKGS=(
   com.google.android.partnersetup
   com.google.android.onetimeinitializer
   com.google.android.syncadapters.calendar
+  # Verified-safe additions (2026 community-tested lists)
+  com.google.android.tvrecommendations
+  com.google.android.feedback
+  com.google.android.youtube.tvmusic
+  com.amazon.amazonvideo.livingroom
+  com.graymatrix.did
+  android.autoinstalls.config.google.gtvpai
   com.android.ondevicepersonalization.services
   com.google.android.ondevicepersonalization.services
   com.android.federatedcompute.services
@@ -63,4 +74,8 @@ for p in "${PKGS[@]}"; do
   fi
 done
 echo
-echo "done: $removed removed, $skipped not present. Reboot to settle."
+if [ "$DRY" = "1" ]; then
+  echo "dry run: $removed would be removed, $skipped not present. Nothing changed."
+else
+  echo "done: $removed removed, $skipped not present. Reboot to settle."
+fi

@@ -65,7 +65,7 @@ rows=$(
 declare -A in_safe=()
 while IFS= read -r p; do
   [ -n "$p" ] && in_safe[$p]=1
-done < <(grep -hE '^  com\.[A-Za-z0-9_.]+$' debloat-safe.sh | sed 's/^  //' | sort -u)
+done < <(grep -hE '^  (com|android)\.[A-Za-z0-9_.]+$' debloat-safe.sh | sed 's/^  //' | sort -u)
 
 s_tot=0; s_ena=0; s_dis=0; s_abs=0
 n_tot=0; n_ena=0; n_dis=0; n_abs=0

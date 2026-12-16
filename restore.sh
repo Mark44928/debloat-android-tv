@@ -25,6 +25,12 @@ case "${1:-}" in
     ;;
 esac
 
+command -v pm >/dev/null 2>&1 || { echo "pm is required (run on an Android device)" >&2; exit 1; }
+
+if [ "$DRY" = "1" ]; then
+  echo "== dry run: printing the plan, restoring nothing =="
+fi
+
 PKGS=(
   com.google.android.katniss
   com.google.android.apps.googleassistant
@@ -44,6 +50,13 @@ PKGS=(
   com.google.android.partnersetup
   com.google.android.onetimeinitializer
   com.google.android.syncadapters.calendar
+  # Verified-safe additions (2026 community-tested lists)
+  com.google.android.tvrecommendations
+  com.google.android.feedback
+  com.google.android.youtube.tvmusic
+  com.amazon.amazonvideo.livingroom
+  com.graymatrix.did
+  android.autoinstalls.config.google.gtvpai
   com.android.ondevicepersonalization.services
   com.google.android.ondevicepersonalization.services
   com.android.federatedcompute.services

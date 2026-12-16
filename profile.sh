@@ -40,8 +40,8 @@ case "$OUTPUT" in
 esac
 command -v pm >/dev/null 2>&1 || { echo "pm is required (run on an Android device)" >&2; exit 1; }
 
-mapfile -t SAFE < <(awk '/^PKGS=\(/,/^\)/ { if ($1 ~ /^com\./) print $1 }' debloat-safe.sh)
-mapfile -t FULL < <(awk '/^PKGS=\(/,/^\)/ { if ($1 ~ /^com\./) print $1 }' debloat.sh)
+mapfile -t SAFE < <(awk '/^PKGS=\(/,/^\)/ { if ($1 ~ /^(com|android)\./) print $1 }' debloat-safe.sh)
+mapfile -t FULL < <(awk '/^PKGS=\(/,/^\)/ { if ($1 ~ /^(com|android)\./) print $1 }' debloat.sh)
 if [ "$TIER" = "safe" ]; then
   mapfile -t TARGETS < <(printf '%s\n' "${SAFE[@]}")
 else
