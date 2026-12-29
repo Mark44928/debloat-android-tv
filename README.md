@@ -15,18 +15,18 @@
 </p>
 
 <p align="center">
-  <b>Reclaim up to ~1.9 GB of storage and cut background work on rooted Android TV sticks and boxes. Community-tested ADB commands optimized for Android 9+ and remotes without microphones.</b>
+  <b>Free up close to 1.9 GB and cut the background work on rooted Android TV sticks and boxes. ADB commands the community has tested on Android 9 and up, including setups with a remote that has no microphone.</b>
 </p>
 
 ---
 
-> **What is this?** A curated, community-tested list of pre-installed bloatware on Android TV sticks and boxes that you can **safely remove** to free up storage, reduce background processes, reclaim RAM, and improve overall device performance. Includes two ready-to-run command blocks: one for remotes with microphones and one for no-mic setups.
+> **What is this?** A list of the pre-installed bloatware found on Android TV sticks and boxes, marked up with what is **safe to remove** and why. It ships two ready-to-run command blocks: one for remotes with a microphone, one for no-mic setups.
 
 <p align="center"><img src="docs/screenshot-audit.png" width="720" alt="debloat-android-tv audit output"></p>
 
 <p align="center"><img src="docs/screenshot-profile.png" width="720" alt="Profile dry run"></p>
 
-> **Read this first:** `pm uninstall --user 0 <package>` removes the app for the current user only. It is usually reversible with `cmd package install-existing <package>`, but it can still break features you rely on. Back up your device, remove one package at a time when testing, and never touch the [DO NOT TOUCH](#do-not-touch) list. Availability also varies by manufacturer firmware — every command block here existence-checks first, so packages your device does not have are skipped harmlessly.
+> **Read this first:** `pm uninstall --user 0 <package>` removes the app for the current user only. It is usually reversible with `cmd package install-existing <package>`, but it can still break features you rely on. Back up your device, remove one package at a time when testing, and never touch the [DO NOT TOUCH](#do-not-touch) list. Availability also varies by manufacturer firmware, so every command block here checks for the package first and skips anything your device does not have.
 
 ---
 
@@ -38,7 +38,7 @@
 
 ## Why Debloat?
 
-Android TV devices ship with dozens of pre-installed apps you'll never use. Removing them delivers real benefits:
+Android TV devices ship with dozens of pre-installed apps you will never use. Removing them gets you:
 
 | Benefit | Estimated Impact |
 |:---|---:|
@@ -47,14 +47,14 @@ Android TV devices ship with dozens of pre-installed apps you'll never use. Remo
 | **Boot Time** | Often a few seconds faster |
 | **Background Processes** | Noticeably fewer wakeups on stick hardware |
 
-> These are community measurements from common Android 9/10 TV sticks and boxes, not guaranteed figures — the exact savings depend on your device's factory image. Removing bloatware also reduces telemetry, limits ad tracking, and minimizes unnecessary API calls — all without breaking your system if you follow this guide.
+> These are community measurements from common Android 9 and 10 TV sticks and boxes, not guaranteed figures. The real numbers depend on your factory image. Removing bloatware also cuts telemetry, ad tracking and a lot of pointless API calls.
 
-## Perfect For
+## Who This Is For
 
-- **Rooted Android TV users** who want a faster, cleaner device
-- **Mi Box / MXQ / X96 owners** tired of bloat eating storage
-- **Custom ROM testers** who need a clean baseline before flashing
-- **Performance enthusiasts** optimizing boot time and RAM usage
+- Rooted Android TV owners who want a cleaner, faster device
+- Mi Box, MXQ and X96 owners whose storage is eaten by stock apps
+- Custom ROM testers who need a clean baseline before flashing
+- People chasing boot time and RAM on stick hardware
 
 ---
 
@@ -84,7 +84,7 @@ Android TV devices ship with dozens of pre-installed apps you'll never use. Remo
 1. Enable **ADB debugging** in Developer Options and connect to your TV.
 2. **Root** your device using Magisk or SuperSU.
 3. Run the appropriate command block from the [Debloat Commands](#debloat-commands) section.
-4. **Reboot** and enjoy a cleaner, faster device.
+4. Reboot, then check that nothing you actually use is gone.
 
 > **No-Mic remote?** Use the Full Debloat script.  
 > **Has-Mic remote?** Use the Safe Universal Only script.
@@ -93,17 +93,17 @@ Android TV devices ship with dozens of pre-installed apps you'll never use. Remo
 
 ## Requirements
 
-- **Rooted** Android TV device (Magisk, SuperSU, or kernel-level root)
-- ADB shell access (via `adb shell` or a terminal emulator on-device)
-- Android 9 or higher (works on Android 10+ with some limitations when not rooted)
+- **Rooted** Android TV device: Magisk, SuperSU or kernel-level root
+- ADB shell access, either `adb shell` or a terminal emulator on the device
+- Android 9 or higher (on Android 10+ some packages stay protected unless you are rooted)
 
 ---
 
 ## Before You Start
 
-1. **Back up your data** -- Removing system apps is reversible, but it's good practice.
-2. **Know your remote** -- If your remote has a **microphone button**, skip the "No-Mic" section.
-3. **Never remove Google Play Services** (`com.google.android.gms`) or the Play Store (`com.android.vending`) -- this will break your system.
+1. **Back up your data.** Removing system apps is reversible, but a backup costs nothing.
+2. **Know your remote.** If it has a **microphone button**, skip the "No-Mic" section.
+3. **Never remove Google Play Services** (`com.google.android.gms`) or the Play Store (`com.android.vending`). Your system stops working without them.
 
 ### Safety checklist
 
@@ -117,8 +117,8 @@ Android TV devices ship with dozens of pre-installed apps you'll never use. Remo
 
 ### Device report (no root)
 
-Note what you are working on before removing anything — model, Android
-version and ABI, straight from `getprop`:
+Write down what you are working on before removing anything: model, Android
+version and ABI, all straight from `getprop`.
 
 ```bash
 bash device-info.sh
@@ -156,7 +156,7 @@ These apps are safe to remove on **any** Android TV device, regardless of your r
 | App Name | Package Name | Why Remove It |
 |:---|:---|:---|
 | Google Play Movies | `com.google.android.videos` | Redundant streaming service. |
-| Google Play Music | `com.google.android.music` | Dead service -- no longer functions. |
+| Google Play Music | `com.google.android.music` | Dead service; it no longer works. |
 | Google Play Games | `com.google.android.play.games` | Only needed if you play Android games on your TV. |
 | Print Spooler | `com.android.printspooler` | TVs do not need printing capabilities. |
 | Talkback | `com.google.android.marvin.talkback` | Accessibility service (unless visually impaired). |
@@ -171,8 +171,8 @@ These apps are safe to remove on **any** Android TV device, regardless of your r
 | **Partner Setup** | `com.google.android.partnersetup` | OEM attribution pings; safe to remove. |
 | **One-Time Initializer** | `com.google.android.onetimeinitializer` | Runs once at setup; no ongoing function. |
 | **Calendar Sync Adapter** | `com.google.android.syncadapters.calendar` | No calendar app on TV; safe to remove. |
-| **Google TV Recommendations** | `com.google.android.tvrecommendations` | **Safe** — recommendation rows/cards only; no launcher, input or casting role. |
-| **Google Feedback** | `com.google.android.feedback` | Crash and feedback submission — telemetry only. |
+| **Google TV Recommendations** | `com.google.android.tvrecommendations` | **Safe**: it only drives the recommendation rows and cards, no launcher, input or casting role. |
+| **Google Feedback** | `com.google.android.feedback` | Crash reports and feedback forms. Telemetry only. |
 | **YouTube Music (TV)** | `com.google.android.youtube.tvmusic` | Redundant if you stream music elsewhere; reinstallable from Play Store. |
 | **Prime Video** | `com.amazon.amazonvideo.livingroom` | Amazon's preinstalled streaming app; reinstallable from Play Store. |
 | **Graymatrix DID** | `com.graymatrix.did` | Preinstalled analytics component; no user-visible function on TV. |
@@ -180,7 +180,7 @@ These apps are safe to remove on **any** Android TV device, regardless of your r
 
 > **Risk labels:** **Safe** = remove freely (`pm uninstall --user 0`, reversible with `cmd package install-existing`). **Caution** = remove one at a time and test what breaks (see [Use Caution](#use-caution)). **DO NOT TOUCH** = breaks the system (see below).
 
-> **Package names differ by device family.** The Privacy Sandbox packages above ship under both `com.android.*` (onn., TCL Google TV) and `com.google.*` (Chromecast with Google TV, Google TV Streamer) names — the command blocks below remove **both** variants, and missing ones fail harmlessly.
+> **Package names differ by device family.** The Privacy Sandbox packages above ship under both `com.android.*` (onn., TCL Google TV) and `com.google.*` (Chromecast with Google TV, Google TV Streamer) names. The command blocks below remove **both** variants; a missing one fails harmlessly.
 
 ---
 
@@ -191,13 +191,13 @@ These are *mostly* useless but have known side effects. Remove them one at a tim
 | App Name | Package Name | What breaks / costs you |
 |:---|:---|:---|
 | Android TV Remote Service | `com.google.android.tv.remote.service` | Breaks the Google TV **phone remote** and Google Home casting control; on some devices it also carries the remote's microphone, and community tools (tv-detox) report it can hijack the default input method. Keep it if you ever cast or use the phone app. |
-| Gboard (TV keyboard) | `com.google.android.inputmethod.latin` | **[Caution — verify before testing]** Well-known Google keyboard package, but on TVs it may be the *only* on-screen keyboard: removing it can leave search/login fields untypeable on screenless remotes. Deliberately **not** in either debloat script (see the note below) — test only if you have a proven alternative keyboard or a physical keyboard. |
+| Gboard (TV keyboard) | `com.google.android.inputmethod.latin` | **[Caution: verify before testing]** It is the usual Google keyboard package, but on a TV it may be the *only* on-screen keyboard, and removing it can leave search and login fields untypeable on a screenless remote. Deliberately **not** in either debloat script (see the note below). Test it only if you already have another keyboard, on-screen or physical. |
 
 ---
 
 ## No-Mic Graveyard
 
-> **If your remote does NOT have a microphone button**, remove these apps. They are completely useless without a mic trigger and waste background resources.
+> **If your remote does NOT have a microphone button**, these apps are dead weight: nothing triggers them and they still cost background resources.
 
 | App Name | Package Name | Why Remove It |
 |:---|:---|:---|
@@ -214,24 +214,24 @@ Deleting these will **break your system** or cause a bootloop:
 
 | Package Name | What It Is |
 |:---|:---|
-| `com.google.android.gms` | Google Play Services -- required by almost everything |
+| `com.google.android.gms` | Google Play Services. Almost everything depends on it. |
 | `com.android.vending` | Google Play Store |
 | `com.google.android.packageinstaller` | System app installer |
-| `com.android.tv.settings` | TV Settings — removing it takes settings (incl. Developer options and ADB debugging) with it, making recovery hard |
-| `com.google.android.webview` | WebView renderer — apps that display web content stop rendering without it |
-| `com.google.android.apps.mediashell` | Media handoff shell for Assistant and casting — removal breaks media intents |
-| `com.google.android.tungsten.setupwraith` | Setup/provisioning component — removal causes setup and reset side effects |
+| `com.android.tv.settings` | TV Settings. Removing it takes Settings (incl. Developer options and ADB debugging) with it, which makes recovery hard |
+| `com.google.android.webview` | WebView renderer. Apps that display web content stop rendering without it |
+| `com.google.android.apps.mediashell` | Media handoff shell for Assistant and casting. Removal breaks media intents |
+| `com.google.android.tungsten.setupwraith` | Setup and provisioning component. Removal causes setup and reset side effects |
 
 > **Skipped candidates (checked, deliberately not added):**
 > `com.google.android.tvlauncher` / `com.google.android.apps.tv.launcherx`
-> (the home launcher — removing it can strand the device on a blank home
+> (the home launcher; removing it can strand the device on a blank home
 > screen), `com.google.android.apps.tachyon` / `duo` / `com.google.android.apps.meet`
 > (video-call apps vary wildly by firmware and may be the only way to update
 > calling), `com.android.chrome` / `com.google.android.apps.chrome` (browser;
 > harmless on some boxes, the only web view on others), and every
 > `com.android.providers.*` package (content providers other apps depend on).
-> If you test one of these on your own device, a PR with model + Android
-> version + result is welcome — see [Contributing](#contributing).
+> If you test one of these on your own device, a PR with the model, Android
+> version and result is welcome. See [Contributing](#contributing).
 
 ---
 
@@ -253,7 +253,7 @@ bash report.sh                          # writes audit-report.html
 bash report.sh --output /path/to/report.html
 ```
 
-The report embeds only package names and states, contains no telemetry or external assets, and includes a small inline filter. It shows count cards, visual count bars for the status and tier totals, a clearly labelled risk legend (Safe universal / No-mic graveyard / Use Caution / DO NOT TOUCH), native `<details>` sections, and a black-on-white `@media print` stylesheet for clean printing.
+The report embeds only package names and states: no telemetry, no external assets. It has a small inline filter, count cards and count bars per status and tier, a risk legend (Safe universal / No-mic graveyard / Use Caution / DO NOT TOUCH), `<details>` sections, and a black-on-white `@media print` stylesheet.
 
 To generate a device-specific pair of shell scripts, use the tiered profile generator:
 
@@ -263,7 +263,7 @@ bash profile.sh --tier safe --output ./out       # writes out/script-debloat-saf
 bash profile.sh --tier full --output ./out       # same, but with the full debloat list
 ```
 
-`--dry-run` never writes files. The generated scripts preserve the category rule of the tier you chose and only include targets that are currently installed or enabled on the device.
+`--dry-run` never writes files. The generated scripts stay inside the tier you picked and include only targets that are installed or enabled on the device right now.
 
 ---
 
@@ -318,7 +318,7 @@ for p in "${pkgs[@]}"; do
 done
 ```
 
-> **This block is also a file in this repo:** [`debloat.sh`](debloat.sh) — push it
+> **This block is also a file in this repo:** [`debloat.sh`](debloat.sh). Push it
 > and run it instead of copy-pasting:
 > ```bash
 > adb push debloat.sh /sdcard/debloat.sh
@@ -371,8 +371,8 @@ for p in "${pkgs[@]}"; do
 done
 ```
 
-> **This block is also a file in this repo:** [`debloat-safe.sh`](debloat-safe.sh) —
-> same push-and-run flow, same existence checks, same [`restore.sh`](restore.sh)
+> **This block is also a file in this repo:** [`debloat-safe.sh`](debloat-safe.sh).
+> Same push-and-run flow, same existence checks, same [`restore.sh`](restore.sh)
 > safety net.
 
 ---
@@ -385,7 +385,7 @@ If you accidentally removed something important, restore it with:
 cmd package install-existing <package.name>
 ```
 
-> **Disabled, not removed?** If you used `pm disable` or `pm disable-user` instead of uninstalling, the undo is simply `pm enable <package>` (or `pm enable-user --user 0 <package>`) — nothing was uninstalled, so no reinstall is needed.
+> **Disabled, not removed?** If you used `pm disable` or `pm disable-user` instead of uninstalling, the undo is simply `pm enable <package>` (or `pm enable-user --user 0 <package>`); nothing was uninstalled, so no reinstall is needed.
 
 Preview the full restore first without changing anything:
 
@@ -393,12 +393,11 @@ Preview the full restore first without changing anything:
 bash restore.sh --dry-run
 ```
 
-Then run `bash restore.sh` to restore every package from both blocks. Add
-`--dry-run`/`-n` to any restore.sh run when you want the plan only. The
-debloat scripts now take the same flag: `bash debloat-safe.sh --dry-run` (or
+Then run `bash restore.sh` to restore every package from both blocks.
+`--dry-run`/`-n` works on any restore.sh run and prints the plan only. The
+debloat scripts take the same flag: `bash debloat-safe.sh --dry-run` (or
 `bash debloat.sh --dry-run`) prints every target and whether it is installed,
-then changes nothing. Any other argument is still a usage error, never an
-implicit debloat.
+then stops. Any other argument is a usage error, not an implicit debloat.
 
 Example:
 
@@ -446,19 +445,19 @@ for p in \
 done
 ```
 
-> **Note:** `cmd package install-existing` is the correct restore for user-0 removals. If it reports a package as missing, the app was fully uninstalled (not `--user 0`) — reinstalling the original APK with `adb install` or a factory reset are the only options then. `pm install-create -r -t -i com.android.packageinstaller.id` creates an install session but does **not** restore a removed package on its own, so it is not a valid restore path here.
+> **Note:** `cmd package install-existing` is the correct restore for user-0 removals. If it reports a package as missing, the app was fully uninstalled (not `--user 0`); reinstalling the original APK with `adb install` or a factory reset are the only options then. `pm install-create -r -t -i com.android.packageinstaller.id` creates an install session but does **not** restore a removed package on its own, so it is not a valid restore path here.
 
 ---
 
 ## Device Compatibility
 
-This list has been tested on common Android TV sticks and boxes running Android 9+. Known compatible devices:
+Tested on common Android TV sticks and boxes running Android 9+. Devices known to work:
 
 | Device | Android Version | Notes |
 |:---|:---|:---|
 | Generic MXQ / X96 boxes | 9.0 | Fully compatible |
 | Xiaomi Mi Box S | 9.0 / 10.0 | Some Google apps may reappear after updates |
-| Chromecast with Google TV | 10.0+ | Limited -- some packages are protected |
+| Chromecast with Google TV | 10.0+ | Limited; some packages are protected |
 | Onn. Android TV Box | 10.0 | Fully compatible |
 
 > Have a device not listed? [Open an issue](https://github.com/Mark44928/debloat-android-tv/issues) and let us know!
@@ -522,7 +521,7 @@ These packages are pre-installed by specific manufacturers and are generally saf
 | **NVIDIA SHIELD** *(cont.)* | `com.nvidia.stats` | Anonymous usage statistics |
 | **NVIDIA SHIELD** *(cont.)* | `com.nvidia.tegrazone3` | "NVIDIA Games" app row (GeForce NOW is separate) |
 | **NVIDIA SHIELD** *(cont.)* | `android.autoinstalls.config.nvidia` | Auto-install config for SHIELD |
-| **Freeview / UK TV** | `uk.co.freeview.*`, `org.droidtv.*` | Prefix families, not single packages -- see the snippet below |
+| **Freeview / UK TV** | `uk.co.freeview.*`, `org.droidtv.*` | Prefix families, not single packages; see the snippet below |
 
 ### Removing prefix families
 
@@ -539,44 +538,43 @@ done
 ## Changelog
 
 ### v2.1.0
-- **New verified Safe-tier packages** (2026 community-tested device lists):
-  Google TV Recommendations, Google Feedback, YouTube Music for TV, Amazon
-  Prime Video, Graymatrix DID analytics, and the Google TV auto-install
-  config (`android.autoinstalls.config.google.gtvpai`) — all added to both
-  debloat scripts, both README command blocks, and `restore.sh`
-- Vendor tables extended from the same tested lists: TCL browser; Xiaomi
-  statistics, web content, and amelie auto-install config; TP Vision and
-  NVIDIA SHIELD auto-install configs
-- **DO NOT TOUCH** expanded with four keep-forever system components:
-  TV Settings, WebView, Mediashell, and setupwraith, alongside the new
-  skipped-candidates note
-- `audit.sh`, `profile.sh` and `report.sh` now also pick up `android.*`
-  targets from the scripts, so audits stay complete
+- **Six new verified Safe-tier packages**, from 2026 community-tested device
+  lists: Google TV Recommendations, Google Feedback, YouTube Music for TV,
+  Amazon Prime Video, Graymatrix DID analytics, and the Google TV auto-install
+  config (`android.autoinstalls.config.google.gtvpai`). All six are in both
+  debloat scripts, both README command blocks and `restore.sh`
+- Vendor tables extended from the same lists: TCL browser; Xiaomi statistics,
+  web content and amelie auto-install config; TP Vision and NVIDIA SHIELD
+  auto-install configs
+- **DO NOT TOUCH** gained four keep-forever system components (TV Settings,
+  WebView, Mediashell, setupwraith) plus the skipped-candidates note
+- `audit.sh`, `profile.sh` and `report.sh` pick up `android.*` targets from the
+  scripts too, so audits stay complete
 - Docs: `pm enable` undo for disabled (not removed) packages; root and
   vendor-variance warnings; clearer `--dry-run` summaries
-- Deep-audit fixes: `check_scripts.py` / `check_readme.py` now enforce
-  `android.*` lockstep too (README-table↔script coverage, a DO NOT TOUCH
-  leak guard, and a wildcard guard that actually fires); the README command
-  blocks use fixed-string matching and report uninstall failures instead of
-  calling them "skip (not installed)"; `restore.sh --dry-run` prints the same
-  banner as the debloat scripts; `list.py` skips wildcard prefix families
-  and picks up `android.*`; `make check` syntax-checks every bundled script
+- Deep-audit fixes: `check_scripts.py` and `check_readme.py` now enforce
+  `android.*` lockstep (README-table↔script coverage, a DO NOT TOUCH leak
+  guard, and a wildcard guard that actually fires); the README command blocks
+  match package names as fixed strings and report a failed uninstall instead
+  of calling it "skip (not installed)"; `restore.sh --dry-run` prints the same
+  banner as the debloat scripts; `list.py` skips wildcard prefix families and
+  picks up `android.*`; `make check` syntax-checks every bundled script
 
 ### v2.0.0
-- **Correctness audit against current community lists** — the three Privacy
+- **Correctness audit against current community lists.** The three Privacy
   Sandbox packages ship under two naming variants (`com.android.*` on onn. /
   TCL Google TV, `com.google.*` on Chromecast with Google TV and Google TV
   Streamer); both are now documented and removed
 - `com.google.android.tv.remote.service` moved out of "Safe" into a new
-  **Use Caution** tier — it carries the phone remote, casting control, and on
+  **Use Caution** tier: it carries the phone remote, casting control, and on
   some devices the remote's microphone
 - Fixed the broken code fence that swallowed the restore block, the three
   404-ing table-of-contents anchors, and the invalid `pm install-create`
   restore fallback
 - The restore block now covers **every** package in both debloat blocks
-- Both blocks are shipped as real scripts — [`debloat.sh`](debloat.sh),
-  [`debloat-safe.sh`](debloat-safe.sh), [`restore.sh`](restore.sh) — with
-  `pm list packages` existence checks so misses are skipped, not fatal
+- Both blocks ship as real scripts: [`debloat.sh`](debloat.sh),
+  [`debloat-safe.sh`](debloat-safe.sh) and [`restore.sh`](restore.sh), with
+  `pm list packages` existence checks so misses are skipped instead of fatal
 - Wildcard "packages" (`uk.co.freeview.*`) replaced with a working
   `pm list packages | grep` expansion snippet
 - Vendor tables: continuation cells name their vendor again (screen-reader and
@@ -600,27 +598,27 @@ Contributions are welcome! If you've found new bloatware packages or tested on a
 ---
 
 
-## 🛠️ More from Mark44928
+## More from Mark44928
 
-Tiny tools from the same family:
+Other repos, same corner of the world:
 
-- [Pythonator](https://github.com/Mark44928/Pythonator) — Python rewrite of Plusalator — stdlib-only, `--eval`/`--json`
-- [Solvamath](https://github.com/Mark44928/Solvamath) — terminal math puzzle game — seven puzzle types, daily seed, achievements
-- [Bluney](https://github.com/Mark44928/Bluney) — blue-injected theme family — dark + light, single palette.json
-- [Fluffless Prompt](https://github.com/Mark44928/FlufflessPrompt) — quiet Oh My Zsh theme — Git state, exit codes, clock
-- [Weatui](https://github.com/Mark44928/Weatui) — friendly Open-Meteo weather TUI — saved cities, forecasts, no API key
-- [Yellen](https://github.com/Mark44928/Yellen) — golden-yellow theme family — dark + light, single palette.json
-- [Mark44928](https://github.com/Mark44928) — profile and project index
-- [plusafetch](https://github.com/Mark44928/plusafetch) — C++23 fetch for Termux — ~23 ms, zero subprocesses on the default path
-- [Plusalator](https://github.com/Mark44928/Plusalator) — C++17 calculator REPL — Qalculate-flavored, ghost autosuggest, 19 themes
-- [GrubBlastersHTML](https://github.com/Mark44928/GrubBlastersHTML) — Turn-based artillery in one HTML file — 73 weapons, fully destructible terrain
-- [SnakTUI](https://github.com/Mark44928/SnakTUI) — Snake game for the terminal — Textual + Python
-- [Easy-Termux-Package-Manager](https://github.com/Mark44928/Easy-Termux-Package-Manager) — fzf-driven package manager for Termux — snapshots, audit, 194 tests
-- [NoNameOS](https://github.com/Mark44928/NoNameOS) — OS simulation in a single C++17 file — virtual FS, real shell
-- [Greenit](https://github.com/Mark44928/Greenit) — green-injected theme family — dark + light, single palette.json
-- [CalculaHTML](https://github.com/Mark44928/CalculaHTML) — static HTML calculator — 16 themes + System mode, zero deps
-- [android12-fastfetch](https://github.com/Mark44928/android12-fastfetch) — fastfetch config for Android 12 + native X11 Termux desktops
-- [Android9-audios](https://github.com/Mark44928/Android9-audios) — 217 stock Android 9 system sounds + per-file SHA-256
+- [Pythonator](https://github.com/Mark44928/Pythonator) - stdlib-only rewrite of Plusalator, with `--eval` and `--json`
+- [Solvamath](https://github.com/Mark44928/Solvamath) - terminal math puzzle game: seven puzzle types, daily seed, achievements
+- [Bluney](https://github.com/Mark44928/Bluney) - blue theme family, dark and light, one palette.json
+- [Fluffless Prompt](https://github.com/Mark44928/FlufflessPrompt) - quiet Oh My Zsh theme showing Git state, exit codes and the clock
+- [Weatui](https://github.com/Mark44928/Weatui) - Open-Meteo weather TUI: saved cities, forecasts, no API key
+- [Yellen](https://github.com/Mark44928/Yellen) - golden-yellow theme family, dark and light, one palette.json
+- [Mark44928](https://github.com/Mark44928) - profile and project index
+- [plusafetch](https://github.com/Mark44928/plusafetch) - C++23 fetch for Termux, about 23 ms, no subprocesses on the default path
+- [Plusalator](https://github.com/Mark44928/Plusalator) - C++17 calculator REPL: Qalculate-flavored, ghost autosuggest, 19 themes
+- [GrubBlastersHTML](https://github.com/Mark44928/GrubBlastersHTML) - turn-based artillery in one HTML file: 73 weapons, destructible terrain
+- [SnakTUI](https://github.com/Mark44928/SnakTUI) - Snake for the terminal, Textual + Python
+- [Easy-Termux-Package-Manager](https://github.com/Mark44928/Easy-Termux-Package-Manager) - fzf-driven package manager for Termux: snapshots, audit, 194 tests
+- [NoNameOS](https://github.com/Mark44928/NoNameOS) - OS simulation in a single C++17 file: virtual FS, real shell
+- [Greenit](https://github.com/Mark44928/Greenit) - green theme family, dark and light, one palette.json
+- [CalculaHTML](https://github.com/Mark44928/CalculaHTML) - static HTML calculator: 16 themes plus a System mode, zero deps
+- [android12-fastfetch](https://github.com/Mark44928/android12-fastfetch) - fastfetch config for Android 12 and native X11 Termux desktops
+- [Android9-audios](https://github.com/Mark44928/Android9-audios) - 217 stock Android 9 system sounds with per-file SHA-256
 
 ## License
 
@@ -640,4 +638,4 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 ---
 
-**More projects:** [Mark44928's hub](https://mark44928.github.io/Mark44928/) — a family of mostly small tools for Termux, Linux, and the terminal; a few TUIs lean on Textual or FTXUI.
+**More projects:** [Mark44928's hub](https://mark44928.github.io/Mark44928/) collects mostly small tools for Termux, Linux and the terminal; a few of the TUIs use Textual or FTXUI.
