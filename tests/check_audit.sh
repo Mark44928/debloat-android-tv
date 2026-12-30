@@ -15,7 +15,7 @@ trap 'rm -rf "$tmp"' EXIT
 
 mkdir -p "$tmp/bin"
 cat >"$tmp/bin/pm" <<'EOF'
-#!/usr/bin/env bash
+#!/data/data/com.termux/files/usr/bin/env bash
 if [ "${1:-}" = "list" ] && [ "${2:-}" = "packages" ]; then
     case "${3:-}" in
         -e)
